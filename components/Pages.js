@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, t, paths, projects } from "@/lib/content";
+import { site, t, paths, projects, alts } from "@/lib/content";
 import { Header, Footer, ContactBand, BusinessData } from "./Frame";
 import Photo from "./Photo";
 
@@ -42,12 +42,11 @@ function ProjectCard({ project, lang, ratio }) {
 export function HomePage({ lang }) {
   const s = t[lang];
   const p = paths[lang];
-  const other = lang === "de" ? paths.en.home : paths.de.home;
   const hero = projects[0];
   return (
     <>
       <BusinessData lang={lang} />
-      <Header lang={lang} other={other} />
+      <Header lang={lang} alt={alts("home")} />
       <main>
         <section className="wrap">
           <Photo slug={hero.slug} photo={hero.photos[0]} lang={lang} ratio="16 / 9" eager />
@@ -125,10 +124,9 @@ export function HomePage({ lang }) {
 
 export function ProjectsPage({ lang }) {
   const s = t[lang];
-  const other = lang === "de" ? paths.en.projects : paths.de.projects;
   return (
     <>
-      <Header lang={lang} other={other} current="projects" />
+      <Header lang={lang} alt={alts("projects")} current="projects" />
       <main className="wrap section">
         <h1 className="h1 section-gap">{s.projectsHeading}</h1>
         <div className="grid-2">
@@ -150,11 +148,10 @@ export function ProjectPage({ lang, slug }) {
   const pr = projects[i];
   const prev = projects[(i - 1 + projects.length) % projects.length];
   const next = projects[(i + 1) % projects.length];
-  const other = (lang === "de" ? paths.en : paths.de).project(slug);
   const [cover, ...rest] = pr.photos;
   return (
     <>
-      <Header lang={lang} other={other} current="projects" />
+      <Header lang={lang} alt={alts("project", slug)} current="projects" />
       <main>
         <section className="wrap project-head">
           <div className="project-title">
@@ -193,7 +190,7 @@ export function ProjectPage({ lang, slug }) {
             )
           )}
         </section>
-        <nav className="wrap rule pager" aria-label={lang === "de" ? "Weitere Projekte" : "More projects"}>
+        <nav className="wrap rule pager" aria-label={s.moreProjects}>
           <Link href={p.project(prev.slug)}><span className="mono">{s.prev}</span><span className="pager-name">← {prev.name}</span></Link>
           <Link href={p.project(next.slug)} className="right"><span className="mono">{s.next}</span><span className="pager-name">{next.name} →</span></Link>
         </nav>
@@ -206,14 +203,13 @@ export function ProjectPage({ lang, slug }) {
 
 export function AboutPage({ lang }) {
   const s = t[lang];
-  const other = lang === "de" ? paths.en.about : paths.de.about;
   return (
     <>
       <BusinessData lang={lang} />
-      <Header lang={lang} other={other} current="about" />
+      <Header lang={lang} alt={alts("about")} current="about" />
       <main>
         <section className="wrap about section">
-          <Photo slug="portrait" photo={{ ...site.portrait, alt: { de: s.portraitAlt, en: s.portraitAlt } }} lang={lang} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 460px" />
+          <Photo slug="portrait" photo={{ ...site.portrait, alt: { [lang]: s.portraitAlt } }} lang={lang} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 460px" />
           <div className="about-text">
             <p className="mono">{s.aboutLabel}</p>
             <h1 className="h1-s">{s.aboutHeading}</h1>
@@ -242,21 +238,20 @@ export function AboutPage({ lang }) {
 
 export function LegalPage({ lang, kind }) {
   const s = t[lang];
-  const other = kind === "imprint" ? (lang === "de" ? paths.en.imprint : paths.de.imprint) : (lang === "de" ? paths.en.privacy : paths.de.privacy);
   return (
     <>
-      <Header lang={lang} other={other} />
+      <Header lang={lang} alt={alts(kind)} />
       <main className="wrap section legal">
         <h1 className="h1-s">{kind === "imprint" ? s.imprint : s.privacy}</h1>
         {kind === "imprint" ? (
           <>
-            <p className="body">{site.name}<br />{site.street}<br />{site.town}<br />{lang === "de" ? "Schweiz" : "Switzerland"}</p>
-            <p className="body">E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />{lang === "de" ? "Telefon" : "Phone"}: <a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
+            <p className="body">{site.name}<br />{site.street}<br />{site.town}<br />{s.country}</p>
+            <p className="body">E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />{s.phone}: <a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
             <h2 className="h3">{s.disclaimerTitle}</h2>
             <p className="body">{s.disclaimer}</p>
           </>
         ) : (
-          <p className="body muted">[{lang === "de" ? "Datenschutzerklärung hier einfügen" : "Insert privacy policy here"}]</p>
+          <p className="body muted">[{s.privacyPlaceholder}]</p>
         )}
       </main>
       <Footer lang={lang} />

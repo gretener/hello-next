@@ -123,3 +123,8 @@ main > .wrap:first-child > .photo:first-child, main > .wrap:first-child > .ph:fi
 .clients { flex: 1 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }
 .clients p { margin: 0 0 12px; }
 .clients ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.4; }
+
+/* Language switch */
+.langs { display: inline-flex; gap: 14px; }
+.nav .lang.current { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.nav .lang { color: var(--ink-3); padding: 8px 0; }

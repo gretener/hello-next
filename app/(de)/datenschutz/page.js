@@ -1,5 +1,6 @@
 import { LegalPage } from "@/components/Pages";
 import { pageMeta } from "@/lib/seo";
+import { t } from "@/lib/content";
 
-export const metadata = { ...pageMeta({ lang: "de", title: "Datenschutz – Ivo Gretener", description: "Datenschutz", de: "/datenschutz/", en: "/en/privacy/" }), robots: { index: false, follow: true } };
+export const metadata = pageMeta({ lang: "de", title: `${t.de.privacy} – Ivo Gretener`, description: t.de.privacy, key: "privacy", index: false });
 export default function Page() { return <LegalPage lang="de" kind="privacy" />; }
