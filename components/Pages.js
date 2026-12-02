@@ -241,7 +241,7 @@ export function LegalPage({ lang, kind }) {
         <h1 className="h1-s">{kind === "imprint" ? s.imprint : s.privacy}</h1>
         {kind === "imprint" ? (
           <>
-            <p className="body">{site.name}<br />[Strasse Nr.]<br />[PLZ Ort]<br />{lang === "de" ? "Schweiz" : "Switzerland"}</p>
+            <p className="body">{site.name}<br />{site.street}<br />{site.town}<br />{lang === "de" ? "Schweiz" : "Switzerland"}</p>
             <p className="body">E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />{lang === "de" ? "Telefon" : "Phone"}: <a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
           </>
         ) : (
