@@ -83,17 +83,13 @@ export function HomePage({ lang }) {
           </div>
         </section>
 
-        <section id="leistungen" className="wrap rule section">
-          <h2 className="h2 section-gap">{s.servicesTitle}</h2>
-          <div className="grid-4">
-            {s.services.map(([title, text], i) => (
-              <div key={title} className="service">
-                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="h3">{title}</h3>
-                <p className="body-s">{text}</p>
-              </div>
+        <section id="leistungen" className="split wrap rule">
+          <h2 className="mono label">{s.servicesTitle}</h2>
+          <ul className="steps">
+            {s.services.map(([title, text]) => (
+              <li key={title}><strong>{title}</strong><span className="body-s">{text}</span></li>
             ))}
-          </div>
+          </ul>
         </section>
 
         <section className="split wrap rule">
