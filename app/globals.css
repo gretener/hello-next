@@ -116,6 +116,8 @@ main > .wrap:first-child > .photo:first-child, main > .wrap:first-child > .ph:fi
 
 /* Project gallery rows */
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; }
+@media (min-width: 901px) { .pair.mixed { grid-template-columns: var(--cols); } }
+@media (max-width: 900px) { .pair.mixed { grid-template-columns: 1fr; } }
 .solo { max-width: 720px; width: 100%; margin: 0 auto; }
 .ext { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b5b5ae; }
 

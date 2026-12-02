@@ -173,11 +173,20 @@ export function ProjectPage({ lang, slug }) {
           </div>
           {rowsFor(pr, rest).map((row, r) =>
             row.length === 2 ? (
+              (row[0].h > row[0].w) !== (row[1].h > row[1].w) ? (
+                // One upright + one wide photo: show both uncropped at the same height
+                <div key={r} className="pair mixed" style={{ "--cols": row.map((ph) => `${(ph.w / ph.h).toFixed(3)}fr`).join(" ") }}>
+                  {row.map((ph) => (
+                    <Photo key={ph.file} slug={pr.slug} photo={ph} lang={lang} ratio={`${ph.w} / ${ph.h}`} sizes="(max-width: 900px) 100vw, 60vw" />
+                  ))}
+                </div>
+              ) : (
               <div key={r} className="pair">
                 {row.map((ph) => (
                   <Photo key={ph.file || ph.alt.de} slug={pr.slug} photo={ph} lang={lang} ratio={pairRatio(row)} sizes="(max-width: 900px) 100vw, 50vw" />
                 ))}
               </div>
+              )
             ) : row[0].h > row[0].w ? (
               <div key={r} className="solo">
                 <Photo slug={pr.slug} photo={row[0]} lang={lang} sizes="(max-width: 900px) 100vw, 720px" />
