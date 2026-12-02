@@ -33,7 +33,7 @@ function ProjectCard({ project, lang, ratio }) {
       <Photo slug={project.slug} photo={project.photos[0]} lang={lang} ratio={ratio} sizes="(max-width: 1100px) 100vw, 50vw" />
       <div className="card-meta">
         <span className="card-name">{project.name}</span>
-        <span className="mono">{project.architect} · {project.location[lang]} · {project.year}</span>
+        <span className="mono">{[project.architect, project.location[lang], project.year].filter(Boolean).join(" · ")}</span>
       </div>
     </Link>
   );
@@ -155,7 +155,8 @@ export function ProjectPage({ lang, slug }) {
             <h1 className="h1">{pr.name}</h1>
           </div>
           <dl className="facts">
-            <dt className="mono">{s.facts.architect}</dt><dd>{pr.architectUrl ? <a href={pr.architectUrl} className="ext" rel="noopener">{pr.architect}</a> : pr.architect}</dd>
+            {pr.architect ? [<dt key="a" className="mono">{s.facts.architect}</dt>, <dd key="b">{pr.architectUrl ? <a href={pr.architectUrl} className="ext" rel="noopener">{pr.architect}</a> : pr.architect}</dd>] : null}
+            {pr.developer ? [<dt key="c" className="mono">{s.facts.developer}</dt>, <dd key="d">{pr.developer}</dd>] : null}
             <dt className="mono">{s.facts.location}</dt><dd>{pr.location[lang]}</dd>
             <dt className="mono">{s.facts.year}</dt><dd>{pr.year}</dd>
             <dt className="mono">{s.facts.use}</dt><dd>{pr.use[lang]}</dd>
