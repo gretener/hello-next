@@ -4,7 +4,7 @@ import { Header, Footer, ContactBand, BusinessData } from "./Frame";
 import Photo from "./Photo";
 import { privacy } from "@/lib/privacy";
 
-const ratios = ["4 / 5", "4 / 5", "4 / 3", "4 / 3"];
+const cardRatio = "3 / 2";
 
 // Rows of the project gallery: from `rows` in content.js, or
 // automatically two-by-two then one wide, if no rows are given.
@@ -78,7 +78,7 @@ export function HomePage({ lang }) {
           </div>
           <div className="grid-2">
             {projects.slice(0, 4).map((pr, i) => (
-              <ProjectCard key={pr.slug} project={pr} lang={lang} ratio={ratios[i]} />
+              <ProjectCard key={pr.slug} project={pr} lang={lang} ratio={cardRatio} />
             ))}
           </div>
         </section>
@@ -132,7 +132,7 @@ export function ProjectsPage({ lang }) {
         <h1 className="h1 section-gap">{s.projectsHeading}</h1>
         <div className="grid-2">
           {projects.map((pr, i) => (
-            <ProjectCard key={pr.slug} project={pr} lang={lang} ratio={ratios[i % 4]} />
+            <ProjectCard key={pr.slug} project={pr} lang={lang} ratio={cardRatio} />
           ))}
         </div>
       </main>
