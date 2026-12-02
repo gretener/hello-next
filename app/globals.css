@@ -118,3 +118,8 @@ main > .wrap:first-child > .photo:first-child, main > .wrap:first-child > .ph:fi
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px; }
 .solo { max-width: 720px; width: 100%; margin: 0 auto; }
 .ext { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b5b5ae; }
+
+/* Client list on the homepage */
+.clients { flex: 1 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 32px; }
+.clients p { margin: 0 0 12px; }
+.clients ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.4; }

@@ -107,7 +107,14 @@ export function HomePage({ lang }) {
 
         <section className="split wrap rule">
           <p className="mono label">{s.clientsLabel}</p>
-          <p className="muted">{s.clients}</p>
+          <div className="clients">
+            {s.clients.map(([group, names]) => (
+              <div key={group}>
+                <p className="mono">{group}</p>
+                <ul>{names.map((n) => <li key={n}>{n}</li>)}</ul>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
       <ContactBand lang={lang} />
@@ -245,6 +252,8 @@ export function LegalPage({ lang, kind }) {
           <>
             <p className="body">{site.name}<br />{site.street}<br />{site.town}<br />{lang === "de" ? "Schweiz" : "Switzerland"}</p>
             <p className="body">E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />{lang === "de" ? "Telefon" : "Phone"}: <a href={`tel:${site.phoneLink}`}>{site.phone}</a></p>
+            <h2 className="h3">{s.disclaimerTitle}</h2>
+            <p className="body">{s.disclaimer}</p>
           </>
         ) : (
           <p className="body muted">[{lang === "de" ? "Datenschutzerklärung hier einfügen" : "Insert privacy policy here"}]</p>
