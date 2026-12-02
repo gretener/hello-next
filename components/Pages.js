@@ -77,7 +77,7 @@ export function HomePage({ lang }) {
             <Link href={p.projects} className="mono">{s.allProjects} →</Link>
           </div>
           <div className="grid-2">
-            {projects.slice(0, 4).map((pr, i) => (
+            {projects.map((pr, i) => (
               <ProjectCard key={pr.slug} project={pr} lang={lang} ratio={cardRatio} />
             ))}
           </div>
