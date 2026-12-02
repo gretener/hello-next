@@ -16,7 +16,7 @@ for (const dir of readdirSync(root)) {
     const small = src.replace(/\.(jpe?g)$/i, "-1280.$1");
     const { width, height } = await sharp(src).metadata();
     if (!existsSync(small)) {
-      await sharp(src).resize(1280, 1280, { fit: "inside" }).jpeg({ quality: 80, progressive: true, mozjpeg: true }).withIccProfile("srgb").toFile(small);
+      await sharp(src).resize(1280, 1280, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 80, progressive: true, mozjpeg: true }).withIccProfile("srgb").toFile(small);
       console.log(`made phone copy: ${small}`);
     }
     console.log(`${dir}/${file}  w: ${width}, h: ${height}`);

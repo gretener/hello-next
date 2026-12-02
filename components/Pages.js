@@ -204,7 +204,7 @@ export function AboutPage({ lang }) {
       <Header lang={lang} other={other} current="about" />
       <main>
         <section className="wrap about section">
-          <Photo slug="portrait" photo={{ file: "", alt: { de: s.portraitAlt, en: s.portraitAlt } }} lang={lang} ratio="4 / 5" />
+          <Photo slug="portrait" photo={{ ...site.portrait, alt: { de: s.portraitAlt, en: s.portraitAlt } }} lang={lang} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 460px" />
           <div className="about-text">
             <p className="mono">{s.aboutLabel}</p>
             <h1 className="h1-s">{s.aboutHeading}</h1>
