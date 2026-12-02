@@ -157,6 +157,7 @@ export function ProjectPage({ lang, slug }) {
           <dl className="facts">
             {pr.architect ? [<dt key="a" className="mono">{s.facts.architect}</dt>, <dd key="b">{pr.architectUrl ? <a href={pr.architectUrl} className="ext" rel="noopener">{pr.architect}</a> : pr.architect}</dd>] : null}
             {pr.developer ? [<dt key="c" className="mono">{s.facts.developer}</dt>, <dd key="d">{pr.developer}</dd>] : null}
+            {pr.client ? [<dt key="e" className="mono">{s.facts.client}</dt>, <dd key="f">{pr.client}</dd>] : null}
             <dt className="mono">{s.facts.location}</dt><dd>{pr.location[lang]}</dd>
             <dt className="mono">{s.facts.year}</dt><dd>{pr.year}</dd>
             <dt className="mono">{s.facts.use}</dt><dd>{pr.use[lang]}</dd>
