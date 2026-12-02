@@ -128,3 +128,12 @@ main > .wrap:first-child > .photo:first-child, main > .wrap:first-child > .ph:fi
 .langs { display: inline-flex; gap: 14px; }
 .nav .lang.current { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
 .nav .lang { color: var(--ink-3); padding: 8px 0; }
+
+/* Privacy policy text */
+.legal-text { max-width: 760px; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+.legal-text h2 { font-size: 24px; font-weight: 500; color: var(--ink); margin: 48px 0 12px; line-height: 1.25; }
+.legal-text h3, .legal-text h4 { font-size: 17px; font-weight: 600; color: var(--ink); margin: 28px 0 8px; }
+.legal-text p { margin: 0 0 14px; }
+.legal-text ul { margin: 0 0 14px; padding-left: 22px; }
+.legal-text a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal-text .credit { margin-top: 48px; font-size: 13px; color: var(--muted); }

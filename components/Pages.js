@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site, t, paths, projects, alts } from "@/lib/content";
 import { Header, Footer, ContactBand, BusinessData } from "./Frame";
 import Photo from "./Photo";
+import { privacy } from "@/lib/privacy";
 
 const ratios = ["4 / 5", "4 / 5", "4 / 3", "4 / 3"];
 
@@ -251,7 +252,7 @@ export function LegalPage({ lang, kind }) {
             <p className="body">{s.disclaimer}</p>
           </>
         ) : (
-          <p className="body muted">[{s.privacyPlaceholder}]</p>
+          <div className="legal-text" dangerouslySetInnerHTML={{ __html: privacy[lang] }} />
         )}
       </main>
       <Footer lang={lang} />
