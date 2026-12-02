@@ -160,7 +160,7 @@ export function ProjectPage({ lang, slug }) {
             {pr.developer ? [<dt key="c" className="mono">{s.facts.developer}</dt>, <dd key="d">{pr.developer}</dd>] : null}
             {pr.client ? [<dt key="e" className="mono">{s.facts.client}</dt>, <dd key="f">{pr.client}</dd>] : null}
             <dt className="mono">{s.facts.location}</dt><dd>{pr.location[lang]}</dd>
-            <dt className="mono">{s.facts.year}</dt><dd>{pr.year}</dd>
+            {pr.year ? [<dt key="y" className="mono">{s.facts.year}</dt>, <dd key="z">{pr.year}</dd>] : null}
             <dt className="mono">{s.facts.use}</dt><dd>{pr.use[lang]}</dd>
             <dt className="mono">{s.facts.shot}</dt><dd>{pr.shot[lang]}</dd>
           </dl>
