@@ -139,3 +139,6 @@ main > .wrap:first-child > .photo:first-child, main > .wrap:first-child > .ph:fi
 .legal-text ul { margin: 0 0 14px; padding-left: 22px; }
 .legal-text a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .legal-text .credit { margin-top: 48px; font-size: 13px; color: var(--muted); }
+
+/* <picture> wraps each photo for WebP; it should not affect layout */
+picture { display: contents; }

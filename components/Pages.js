@@ -3,6 +3,7 @@ import { site, t, paths, projects, alts } from "@/lib/content";
 import { Header, Footer, ContactBand, BusinessData } from "./Frame";
 import Photo from "./Photo";
 import { privacy } from "@/lib/privacy";
+import { projectLd } from "@/lib/seo";
 
 const cardRatio = "3 / 2";
 
@@ -149,6 +150,7 @@ export function ProjectPage({ lang, slug }) {
   return (
     <>
       <Header lang={lang} alt={alts("project", slug)} current="projects" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectLd(lang, slug)) }} />
       <main>
         <section className="wrap project-head">
           <div className="project-title">
