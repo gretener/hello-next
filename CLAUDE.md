@@ -15,7 +15,7 @@ immobilien-fotograf.ch (not this repo).
 - **Next.js 15, exported as a plain static website** (`output: "export"` in
   `next.config.mjs`). `npm run build` writes the finished site to `out/`.
 - **Publishing is automatic:** every push to `main` on GitHub
-  (`gretener/hello-next`) runs `.github/workflows/deploy.yml`, which builds the
+  (`gretener/ivogretener.ch`) runs `.github/workflows/deploy.yml`, which builds the
   site and uploads `out/` to the hosting by FTP. Takes ~2–8 min. Check with
   `gh run list -L1`. FTP login is in GitHub Secrets – never in files.
 - Commit as Ivo: `git -c user.name="Ivo Gretener" -c user.email="gretener@users.noreply.github.com" commit …`
